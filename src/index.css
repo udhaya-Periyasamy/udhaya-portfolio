@@ -78,6 +78,11 @@ body {
   transform-origin: left;
 }
 
+main {
+  position: relative;
+  z-index: 1;
+}
+
 /* ─── Section Base ──────────────────────────────────────────────── */
 .section {
   scroll-margin-top: 68px;
@@ -87,12 +92,19 @@ body {
   justify-content: center;
   padding: 56px 0;
   box-sizing: border-box;
-  background-color: var(--color-bg);
+  background-color: transparent;
   position: relative;
 }
 
 .section-alt {
-  background-color: var(--color-bg-secondary);
+  background-color: rgba(13, 19, 32, 0.36);
+}
+
+/* Allow the global animated canvas background to show behind inline section dark bases */
+#about,
+#education {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 @media (max-width: 1024px) {
@@ -684,7 +696,9 @@ textarea.form-input {
 
 /* ─── Footer ─────────────────────────────────────────────────────── */
 .footer {
-  background: #080B12;
+  position: relative;
+  z-index: 1;
+  background: rgba(8, 11, 18, 0.72);
   color: var(--color-text-secondary);
   border-top: 1px solid var(--color-border);
   padding: 64px 0 32px;
@@ -692,7 +706,7 @@ textarea.form-input {
 
 /* ─── Internship / Project Detail Pages ────────────────────────── */
 .detail-hero {
-  background: #080B12;
+  background: rgba(8, 11, 18, 0.45);
   padding: 140px 0 80px;
   position: relative;
   overflow: hidden;
@@ -979,18 +993,40 @@ textarea.form-input {
   margin: 0;
 }
 
+.internship-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 .internship-duration {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   color: #A7B2C5;
   font-size: 0.76rem;
-  margin-bottom: 10px;
   background: rgba(255, 255, 255, 0.03);
   padding: 3px 8px;
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.05);
   width: fit-content;
+}
+
+.internship-work-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #60a5fa;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: rgba(37, 99, 235, 0.12);
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(96, 165, 250, 0.24);
+  width: fit-content;
+  white-space: nowrap;
 }
 
 .internship-project-box {
@@ -1061,7 +1097,9 @@ textarea.form-input {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-bottom: 14px;
+  margin-top: auto;
+  padding-top: 4px;
+  margin-bottom: 0;
 }
 
 .internship-card .tag {

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ExternalLink, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import { projects } from '../data/portfolioData';
 import { SectionHeader, fadeUp } from './AnimationUtils';
@@ -16,12 +16,12 @@ export default function Projects() {
           center
         />
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 28 }}>
+        <div className="projects-grid">
           {projects.map((project, i) => (
             <motion.div
               key={project.id}
               className="card"
-              style={{ overflow: 'hidden', padding: 0 }}
+              style={{ overflow: 'hidden', padding: 0, display: 'flex', flexDirection: 'column' }}
               variants={fadeUp}
               custom={i * 0.15}
               initial="hidden"
@@ -31,7 +31,8 @@ export default function Projects() {
             >
               {/* Banner */}
               <div style={{
-                height: 140,
+                minHeight: 140,
+                padding: '20px 24px',
                 background: 'linear-gradient(135deg, #0A192F 0%, #1e3a5f 50%, #0A192F 100%)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 position: 'relative', overflow: 'hidden',
@@ -65,7 +66,7 @@ export default function Projects() {
               </div>
 
               {/* Content */}
-              <div style={{ padding: '24px 24px 20px' }}>
+              <div style={{ padding: '24px 24px 20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                 <p style={{ color: '#A7B2C5', fontSize: '0.875rem', lineHeight: 1.65, marginBottom: 18 }}>
                   {project.description}
                 </p>
@@ -83,38 +84,35 @@ export default function Projects() {
                 </div>
 
                 {/* Buttons */}
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <div className="project-card-actions">
                   <Link
                     to={`/projects/${project.id}`}
-                    className="btn-primary"
-                    style={{ flex: 1, justifyContent: 'center', minWidth: 120 }}
+                    className="btn-primary project-details-btn"
                   >
-                    View Project
-                    <ChevronRight size={15} />
+                    <span>View Details</span>
+                    <ChevronRight size={16} />
                   </Link>
-                  {project.github && (
+                  {project.github ? (
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-outline"
-                      style={{ padding: '10px 14px' }}
-                      title="View on GitHub"
+                      className="btn-outline project-github-btn"
+                      title={`View ${project.title} on GitHub`}
+                      aria-label={`View ${project.title} on GitHub`}
                     >
-                      <FaGithub size={16} />
+                      <FaGithub size={18} />
                     </a>
-                  )}
-                  {project.liveDemo && (
-                    <a
-                      href={project.liveDemo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-outline"
-                      style={{ padding: '10px 14px' }}
-                      title="Live Demo"
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      className="btn-outline project-github-btn project-github-btn-disabled"
+                      title={`${project.title} GitHub repository link not added yet`}
+                      aria-label={`${project.title} GitHub repository link not configured`}
                     >
-                      <ExternalLink size={16} />
-                    </a>
+                      <FaGithub size={18} />
+                    </button>
                   )}
                 </div>
               </div>
@@ -122,6 +120,62 @@ export default function Projects() {
           ))}
         </div>
       </div>
+
+      <style>{`
+        .projects-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px;
+          width: 100%;
+          align-items: stretch;
+        }
+
+        .project-card-actions {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-top: auto;
+        }
+
+        .project-details-btn {
+          flex: 1;
+          height: 44px;
+          padding: 0 20px;
+          justify-content: center;
+          min-width: 0;
+          white-space: nowrap;
+        }
+
+        .project-github-btn {
+          width: 44px;
+          height: 44px;
+          padding: 0;
+          flex-shrink: 0;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .project-github-btn-disabled {
+          opacity: 0.45;
+          cursor: not-allowed;
+        }
+
+        .project-github-btn-disabled:hover {
+          transform: none;
+          border-color: var(--color-border);
+          color: var(--color-text);
+          background: rgba(13, 19, 32, 0.7);
+        }
+
+        @media (max-width: 820px) {
+          .projects-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+            max-width: 600px;
+            margin-inline: auto;
+          }
+        }
+      `}</style>
     </section>
   );
 }

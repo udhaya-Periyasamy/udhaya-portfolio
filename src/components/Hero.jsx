@@ -1,26 +1,10 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { FileText } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { SiLeetcode } from 'react-icons/si';
-import { personalInfo, typingRoles } from '../data/portfolioData';
+import { personalInfo } from '../data/portfolioData';
 
 export default function Hero() {
-  const titles = typingRoles && typingRoles.length > 0 ? typingRoles : [
-    'Java Full Stack Developer',
-    'Java Frontend Developer',
-    'Spring Boot Developer',
-  ];
-
-  const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTitleIndex((prev) => (prev + 1) % titles.length);
-    }, 2800);
-    return () => clearInterval(timer);
-  }, [titles.length]);
-
   return (
     <section
       id="about"
@@ -168,7 +152,7 @@ export default function Hero() {
               Udhaya <span style={{ color: '#60A5FA' }}>P</span>
             </h1>
 
-            {/* Rotating Professional Title (Target 25-30px on desktop) */}
+            {/* Fixed Professional Title */}
             <div
               style={{
                 minHeight: 48,
@@ -180,34 +164,16 @@ export default function Hero() {
               }}
             >
               <span
+                className="hero-title-text"
                 style={{
-                  color: '#2563EB',
-                  marginRight: 12,
-                  fontSize: '1.6rem',
-                  fontWeight: 800,
-                  userSelect: 'none',
+                  fontWeight: 700,
+                  color: '#60A5FA',
+                  letterSpacing: '-0.015em',
+                  lineHeight: 1.25,
                 }}
               >
-                ›
+                Full Stack Developer
               </span>
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={titles[currentTitleIndex]}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.32, ease: 'easeOut' }}
-                  className="hero-title-text"
-                  style={{
-                    fontWeight: 700,
-                    color: '#60A5FA',
-                    letterSpacing: '-0.015em',
-                    lineHeight: 1.25,
-                  }}
-                >
-                  {titles[currentTitleIndex]}
-                </motion.span>
-              </AnimatePresence>
             </div>
 
             {/* Introductory Paragraph (Target 17-19px on desktop with bold tech accents) */}

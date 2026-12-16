@@ -200,6 +200,7 @@ export const internships = [
     shortName: "Infosys Springboard",
     role: "Java Full Stack Intern",
     duration: "August 2026 – October 2026",
+    workMode: "Remote",
     location: "Virtual / Remote, India",
     logo: "/assets/companies/infosys-logo.png",
     alt: "Infosys Springboard logo",
@@ -259,10 +260,11 @@ export const internships = [
     shortName: "AAI",
     role: "Full Stack Intern",
     duration: "Dec 2025 – Jan 2026",
+    workMode: "Onsite - Chennai",
     location: "Chennai, India",
     logo: "/assets/companies/aai-logo.png",
     alt: "Airports Authority of India logo",
-    tags: ["Java", "Spring Boot", "MySQL"],
+    tags: ["Java", "Spring Boot", "React.js", "MySQL"],
     color: "#1e3a5f",
     overview:
       "Interned at Airports Authority of India (AAI), one of India's premier aviation authority organisations. Contributed to the development of an enterprise-grade internal asset management system.",
@@ -309,6 +311,7 @@ export const internships = [
     shortName: "Approtech",
     role: "Python Full Stack Intern",
     duration: "June 2025",
+    workMode: "Onsite - Chennai",
     location: "Chennai, India",
     logo: "/assets/companies/approtech-logo.png",
     alt: "Approtech R&D Solutions logo",
@@ -359,6 +362,52 @@ export const internships = [
 
 // ─── Projects ─────────────────────────────────────────────────────
 export const projects = [
+  {
+    id: "skilltracker",
+    title: "SkillTracker",
+    subtitle: "Programming Skill Development and Performance Evaluation Platform",
+    description:
+      "A full-stack coding practice and assessment platform that helps users improve their programming skills through coding challenges, automated evaluation, and performance tracking.",
+    tags: ["Java", "Spring Boot", "React.js", "MySQL", "Docker", "REST API"],
+    github: "",
+    liveDemo: "",
+    featured: false,
+    overview:
+      "A full-stack coding practice and assessment platform that helps users improve their programming skills through coding challenges, automated evaluation, and performance tracking.",
+    features: [
+      {
+        title: "Interactive Coding Environment",
+        description: "Interactive coding environment using Monaco Editor.",
+      },
+      {
+        title: "Multi-Language Support",
+        description: "Supports Java, Python, C++, and JavaScript.",
+      },
+      {
+        title: "Docker-Based Sandbox",
+        description: "Automated code execution and evaluation using a Docker-based sandbox.",
+      },
+      {
+        title: "Configurable Problem Bank",
+        description: "Problem bank with configurable test cases.",
+      },
+      {
+        title: "Authentication & Access Control",
+        description: "User authentication and role-based access control.",
+      },
+      {
+        title: "Personal Progress Dashboard",
+        description: "Personal progress dashboard to track coding performance.",
+      },
+    ],
+    techStack: {
+      backend: ["Java", "Spring Boot", "REST API"],
+      frontend: ["React.js", "Monaco Editor"],
+      database: ["MySQL"],
+      infrastructure: ["Docker"],
+    },
+    screenshots: [],
+  },
   {
     id: "shophub",
     title: "ShopHub",

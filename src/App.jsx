@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AnimatePresence } from 'framer-motion';
 
 import LoadingScreen from './components/LoadingScreen';
+import ParticleBackground from './components/ParticleBackground';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
@@ -42,6 +43,7 @@ export default function App() {
       </AnimatePresence>
       {!loading && (
         <>
+          <ParticleBackground />
           <ScrollProgress />
           <Navbar />
           <main>

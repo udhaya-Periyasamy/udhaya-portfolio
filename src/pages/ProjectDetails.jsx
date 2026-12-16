@@ -200,21 +200,23 @@ export default function ProjectDetails() {
             </motion.div>
 
             {/* Links */}
-            <motion.div className="card" style={{ padding: '24px' }} variants={fadeUp} custom={0.05} initial="hidden" animate="visible">
-              <h3 style={{ fontWeight: 700, color: '#F8FAFC', fontSize: '0.9rem', marginBottom: 12 }}>Links</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {project.github && (
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ justifyContent: 'center' }}>
-                    <FaGithub size={15} /> GitHub Repository
-                  </a>
-                )}
-                {project.liveDemo && (
-                  <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ justifyContent: 'center' }}>
-                    <ExternalLink size={15} /> Live Demo
-                  </a>
-                )}
-              </div>
-            </motion.div>
+            {(project.github || project.liveDemo) && (
+              <motion.div className="card" style={{ padding: '24px' }} variants={fadeUp} custom={0.05} initial="hidden" animate="visible">
+                <h3 style={{ fontWeight: 700, color: '#F8FAFC', fontSize: '0.9rem', marginBottom: 12 }}>Links</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ justifyContent: 'center' }}>
+                      <FaGithub size={15} /> GitHub Repository
+                    </a>
+                  )}
+                  {project.liveDemo && (
+                    <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ justifyContent: 'center' }}>
+                      <ExternalLink size={15} /> Live Demo
+                    </a>
+                  )}
+                </div>
+              </motion.div>
+            )}
 
             <Link to="/#projects" className="btn-outline" style={{ justifyContent: 'center' }}>
               <ArrowLeft size={16} />

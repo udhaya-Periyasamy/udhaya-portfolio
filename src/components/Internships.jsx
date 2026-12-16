@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Building2, Calendar, ChevronRight } from 'lucide-react';
+import { Building2, Calendar, MapPin } from 'lucide-react';
 import { internships } from '../data/portfolioData';
 import { SectionHeader, fadeUp } from './AnimationUtils';
 
@@ -60,10 +59,18 @@ export default function Internships() {
                   </div>
                 </div>
 
-                {/* Duration */}
-                <div className="internship-duration">
-                  <Calendar size={13} />
-                  <span>{intern.duration}</span>
+                {/* Duration & Work Mode */}
+                <div className="internship-meta">
+                  <div className="internship-duration">
+                    <Calendar size={13} />
+                    <span>{intern.duration}</span>
+                  </div>
+                  {intern.workMode && (
+                    <div className="internship-work-mode">
+                      <MapPin size={12} />
+                      <span>{intern.workMode}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Project */}
@@ -102,18 +109,6 @@ export default function Internships() {
                       {tag}
                     </span>
                   ))}
-                </div>
-
-                {/* View Details Button aligned to bottom */}
-                <div style={{ marginTop: 'auto', paddingTop: 8 }}>
-                  <Link
-                    to={`/internships/${intern.id}`}
-                    className="btn-primary"
-                    style={{ width: '100%', justifyContent: 'center' }}
-                  >
-                    View Details
-                    <ChevronRight size={16} />
-                  </Link>
                 </div>
               </div>
             </motion.div>
